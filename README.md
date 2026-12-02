@@ -16,7 +16,25 @@ npm install
 npm run dev        # opens http://localhost:5173
 ```
 
-## Build for hosting
+## Put it online with Cloudflare (free, auto-updates from GitHub)
+
+1. Push this folder to a GitHub repository (`node_modules` and `dist` are ignored).
+2. Cloudflare dashboard → **Workers & Pages → Create application → Import a repository** → pick the repo.
+3. Settings:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy` (uses `wrangler.jsonc`, which serves the `dist` folder)
+4. Deploy. Every `git push` to `main` rebuilds and updates the live site automatically.
+
+If you use the **Pages** option instead (link at the bottom of the Create screen → Connect to Git):
+build command `npm run build`, build output directory `dist`. `wrangler.jsonc` is ignored there.
+
+## Brochure & portfolio
+
+- The download button serves `public/Aragon-Creation-Pricing-Guide.pdf`. Replace that file (same name) to update the brochure.
+- Portfolio link, brochure path, email and WhatsApp number are in `CONTACT` in `src/data.js`.
+
+## Build for hosting elsewhere
+
 
 ```bash
 npm run build      # creates the dist/ folder

@@ -11,6 +11,8 @@ export const CONTACT = {
   email: 'arajk2101@gmail.com',
   phone: '+91 79798 63343',
   whatsapp: '917979863343', // country code + number, no "+" or spaces
+  portfolio: 'https://anmol-raj-kr.web.app/',
+  brochure: './Aragon-Creation-Pricing-Guide.pdf', // file lives in /public
 };
 
 export const waLink = (message = '') =>

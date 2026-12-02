@@ -98,6 +98,7 @@ function Header() {
         <a href="#home" className="brand" aria-label="Aragon Creation home"><img src={logo} alt="Aragon Creation" /></a>
         <nav className={'nav' + (menu ? ' show' : '')}>
           {NAV.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}
+          <a className="nav-dl" href={CONTACT.brochure} download>Brochure (PDF)</a>
           <a className="btn btn-sm" href={waLink('Hi Anmol, I have a question about your website packages.')} target="_blank" rel="noreferrer">WhatsApp Us</a>
         </nav>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">{menu ? '✕' : '☰'}</button>
@@ -116,7 +117,9 @@ function Hero() {
         <div className="hero-cta">
           <a href="#packages" className="btn">View Packages</a>
           <a href="#quote" className="btn btn-ghost">Build Your Quote</a>
+          <a className="btn btn-ghost" href={CONTACT.brochure} download>Download Brochure (PDF)</a>
         </div>
+        <p className="hero-by">Designed &amp; built by {CONTACT.name} · <a href={CONTACT.portfolio} target="_blank" rel="noreferrer">View my portfolio →</a></p>
         <div className="hero-stats">
           <div><b>{inr(14999)}</b><span>Websites from</span></div>
           <div><b>{inr(5000)}/mo</b><span>SEO &amp; Management from</span></div>
@@ -407,6 +410,10 @@ function Why() {
       <div className="why">
         {WHY.map(([t, d]) => <div key={t} className="why-it"><Icon /><div><b>{t}</b><p>{d}</p></div></div>)}
       </div>
+      <div className="why-pf">
+        <span>Want to see the designer behind the work?</span>
+        <a className="btn btn-sm" href={CONTACT.portfolio} target="_blank" rel="noreferrer">View {CONTACT.name}’s Portfolio →</a>
+      </div>
     </Section>
   );
 }
@@ -448,7 +455,11 @@ function Contact() {
           <div className="who">{CONTACT.name} – {CONTACT.company}</div>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <div>{CONTACT.phone}</div>
-          <a className="btn" href={waLink('Hi Anmol, I have a question about your services.')} target="_blank" rel="noreferrer">Chat on WhatsApp →</a>
+          <div className="cta-btns">
+            <a className="btn" href={waLink('Hi Anmol, I have a question about your services.')} target="_blank" rel="noreferrer">Chat on WhatsApp →</a>
+            <a className="btn btn-light" href={CONTACT.brochure} download>Download Brochure</a>
+          </div>
+          <a className="pf" href={CONTACT.portfolio} target="_blank" rel="noreferrer">See {CONTACT.name.split(' ')[0]}’s design portfolio →</a>
         </div>
       </div>
     </section>
@@ -460,6 +471,11 @@ function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <img src={logo} alt="Aragon Creation" />
+        <div className="foot-links">
+          <a href={CONTACT.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
+          <a href={CONTACT.brochure} download>Brochure (PDF)</a>
+          <a href={waLink()} target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
         <div>© {new Date().getFullYear()} {CONTACT.company} · {CONTACT.name}, {CONTACT.role}</div>
       </div>
     </footer>
