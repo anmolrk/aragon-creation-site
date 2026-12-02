@@ -1,0 +1,15 @@
+# dependencies (Cloudflare reinstalls these)
+node_modules/
+
+# build output (Cloudflare rebuilds this)
+dist/
+.wrangler/
+
+# local env files / secrets
+.env
+.env.*
+
+# logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
