@@ -1,6 +1,6 @@
 // Cloudflare config: serves the built site from ./dist as a static website.
 {
-  "name": "aragon-creation-site",
+  "name": "aragon-creation",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
